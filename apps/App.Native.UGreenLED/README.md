@@ -1,12 +1,12 @@
-# UGreen Control 3.2.9
+# UGreen Control 3.3.2
 
 绿联 NAS 灯光、硬件监控与 BIOS 管理工具，适用于飞牛 fnOS x86 设备。
 
-[下载安装包](https://github.com/BearHero520/UGreen-Control/releases/tag/v3.2.9) · [项目源码](https://github.com/BearHero520/UGreen-Control) · [问题反馈](https://github.com/BearHero520/UGreen-Control/issues)
+[下载安装包](https://github.com/BearHero520/UGreen-Control/releases/tag/v3.3.2) · [项目源码](https://github.com/BearHero520/UGreen-Control) · [问题反馈](https://github.com/BearHero520/UGreen-Control/issues)
 
 ## 当前版本
 
-3.2.9 修复 DXP8800 系列根端口桥识别（`00:1d.0` / `00:1d.2`，`8086:51b0` / `51b2`）、DXP2800 EM26 与 iDX6011/6012 OEM V3.0 等机型物理盘位映射；增强 LED MCU (`0x3a`) I2C 锁等待、ACK 轮询、写入回读重试及 DX4600/DXP4800S 多总线探测；修复重映射失败时覆盖已有盘位映射与机型配置归一问题。
+3.3.2 修复多盘位机型（如 DXP8800 Pro）切换智能模式仍保持白灯常亮的问题：补齐默认状态色、合并稳态批量写灯，并对齐原厂 `leds-mcu-68a88` 的 I2C 读写间隔与瞬态回读重试，支持 USR1 秒级唤醒切换；修复开启全部 / 关闭全部模式下硬盘与网速状态停止更新、NVMe 显示“未映射”及概览/设备列表哈希乱序，保留官方非顺序硬件映射并按前面板槽位顺序展示；新增 DXP480T / DXP480T Plus 在无原厂驱动时的官方 N76 电源灯直控（含 bus 0 预检候选与白/橙及快慢闪）；修复升级或重装后旧版失效后端配置迁移、离线关于页本地 README 兜底与安装脚本重复 chmod 告警。
 
 应用支持灯光模式、硬盘活动灯、网络灯、机型与盘位识别，以及在兼容机型上的风扇调速、温控、来电启动、WOL 和 RTC 定时开关机。不同机型的功能以应用内检测结果为准。
 
@@ -14,6 +14,7 @@
 
 | 版本 | 日期 | 主要更新 |
 | --- | --- | --- |
+| [3.3.2](https://github.com/BearHero520/UGreen-Control/releases/tag/v3.3.2) | 2026-11-30 | 修复智能模式白灯常亮与状态停止更新、NVMe 未映射及概览/设备列表乱序，新增 DXP480T / DXP480T Plus N76 电源灯直控。 |
 | [3.2.9](https://github.com/BearHero520/UGreen-Control/releases/tag/v3.2.9) | 2026-11-26 | 修复 DXP8800 系列、DXP2800 EM26 与 iDX6011/6012 OEM V3.0 盘位映射，增强 LED MCU I2C 韧性与多总线探测。 |
 | [3.2.0](https://github.com/BearHero520/UGreen-Control/releases/tag/v3.2.0) | 2026-11-16 | 增加 iDX6012 灯光、风扇与电源管理，接入 DXP4800 GT 八点温控。 |
 | [3.0.9](https://github.com/BearHero520/UGreen-Control/releases/tag/v3.0.9) | 2026-11-05 | 增加 DXP8800 Pro 风扇调速、转速读取、来电恢复和软件温控曲线。 |
@@ -62,4 +63,4 @@
 
 ## 许可
 
-项目自有代码采用 [GNU Affero General Public License v3.0 only](https://github.com/BearHero520/UGreen-Control/blob/v3.2.9/LICENSE) 授权。
+项目自有代码采用 [GNU Affero General Public License v3.0 only](https://github.com/BearHero520/UGreen-Control/blob/v3.3.2/LICENSE) 授权。

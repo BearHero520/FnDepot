@@ -23,10 +23,10 @@ https://raw.githubusercontent.com/BearHero520/FnDepot/main/fnpack.json
 | 应用 | 版本 | 架构 | 最低 fnOS | 项目 |
 | --- | --- | --- | --- | --- |
 | MiAir Plus | 2.0.9 | 通用（x86_64 / ARM64） | NAS 文件授权需 1.2.0401+ | [介绍、历史与截图](apps/miair-plus/README.md) · [项目](https://github.com/BearHero520/miair-plus) |
-| UGreen Control | 3.2.9 | x86 | 0.9.27 | [介绍、历史与截图](apps/App.Native.UGreenLED/README.md) · [项目](https://github.com/BearHero520/UGreen-Control) |
+| UGreen Control | 3.3.2 | x86 | 0.9.27 | [介绍、历史与截图](apps/App.Native.UGreenLED/README.md) · [项目](https://github.com/BearHero520/UGreen-Control) |
 | 反向代理 | 1.0.18 | 通用（x86 / ARM） | 1.1.3100 | [介绍与历史](apps/reverse-proxy/README.md) · [项目](https://github.com/BearHero520/fnos-reverse-proxy) |
 
-UGreen Control 3.2.9 修复 DXP8800 系列根端口桥识别、DXP2800 EM26 与 iDX6011/6012 OEM V3.0 等机型物理盘位映射，增强 LED MCU I2C 锁等待、ACK 轮询、写入回读重试及 DX4600/DXP4800S 多总线探测，并修复重映射失败时覆盖已有盘位映射与机型配置归一问题。应用标识为 `App.Native.UGreenLED`，适用于 x86 飞牛。完整的历史版本与界面截图见 [应用详情](apps/App.Native.UGreenLED/README.md)。
+UGreen Control 3.3.2 修复多盘位机型（如 DXP8800 Pro）切换智能模式仍保持白灯常亮的问题，补齐默认状态色、合并稳态批量写灯并对齐原厂 I2C 读写间隔与瞬态回读重试，支持 USR1 秒级唤醒切换；修复开启全部/关闭全部模式下硬盘与网速状态停止更新、NVMe 显示“未映射”及概览/设备列表哈希乱序；新增 DXP480T / DXP480T Plus 无原厂驱动时的官方 N76 电源灯直控；修复升级或重装后旧版失效后端配置迁移、离线关于页本地 README 兜底与安装脚本重复 chmod 告警。应用标识为 `App.Native.UGreenLED`，适用于 x86 飞牛。完整的历史版本与界面截图见 [应用详情](apps/App.Native.UGreenLED/README.md)。
 
 反向代理支持 HTTP、HTTPS、WS、WSS、TCP、UDP，提供证书管理、自动签发、DDNS 和实验性系统 HTTPS 证书替换。1.0.18 带来 iOS 18 磨砂界面、移动端适配和规则快捷启停，并修复状态标识与筛选排列，保留升级重启后的运行历史。安装前请先在飞牛应用中心安装 Node.js v22（`nodejs_v22`）。系统证书替换的实机兼容目标为 fnOS 1.2.0602，与应用基础安装版本要求不同。主包包含受限特权工作进程，无需另外安装证书部署助手；Web 和代理进程以应用用户运行，生命周期及受限工作进程需要 root。完整版本记录见[应用详情](apps/reverse-proxy/README.md)。
 
@@ -45,7 +45,7 @@ MiAir Plus 提供小爱音箱 DLNA / AirPlay 音乐投送，以及支持上传�
 先在原项目发布并验证目标版本，再在本仓库运行（需要 Python 3 和已登录的 GitHub CLI）：
 
 ```powershell
-python scripts/refresh.py --toolbox-tag v3.2.9 --proxy-tag v1.0.18
+python scripts/refresh.py --toolbox-tag v3.3.2 --proxy-tag v1.0.18
 python scripts/refresh.py --miair-tag v2.0.9
 ```
 
